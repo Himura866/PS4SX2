@@ -1,32 +1,23 @@
-# HIMURA PS2 Native R25L — estado de integração (08/12/2026)
+# HIMURA PS2 Native R25L — integração (09/12/2026 UTC)
 
-**Branch de desenvolvimento:** `himura-r25l-native` (separada de `main`).
+**Branch de desenvolvimento:** `himura-r25l-native`, separada de `main`; a versão instalada R25 v01.25 (`RIMU91025`, conforme informado pelo proprietário) não foi modificada.
 
-**Base de testes do usuário:** Rimura PS2 Native R25 v01.25, identificador informado `RIMU91025`.
+## Progresso realizado
 
-**Identificador previsto da nova instalação:** `HIMU92511`. Esta identidade foi conferida no pacote de desenvolvimento, mas não foi validada em um PKG instalável no PS4.
+- ZIP completo da R25L disponível no Drive: `HIMURA_R25L_CIRCLECI_FONTES_20261208.zip` (ID `1JOHmxjy_jAgWUlXPdyo5NiAY9OCRKeQB`).
+- Checkpoint novo da Etapa 10 criado no ambiente de desenvolvimento: `HIMURA_R25L_ETAPA10_CODEX_FAT_SLIM.zip`, com fontes, alterações, testes e manifesto.
+- **Código-fonte efetivamente publicado nesta branch:** `HIMURA_R25/backends/ps4sx2/HimuraGamer.hpp`, `HimuraPresentation.hpp`, `HimuraGamerObserver.inc`; regressão `codex/test_fat_slim_emergency_resolution.cpp`; patch `codex/R25L_FAT_SLIM_EE_APPLY.patch`. Estes arquivos são uma **importação parcial**, não o projeto completo.
+- Melhoria experimental: no perfil adaptativo Fat/Slim, havendo gargalo gráfico sustentado e queda de velocidade, permitir 2x→1x como último recurso; recuperar 2x após margem gráfica. Não altera 2x manual ou perfil Pro.
+- Testes locais host para controlador, frame stats, governador, identidade e integração estática passaram; teste de governador da Etapa 10 também passou com ASan/UBSan em Linux.
 
-**Fontes de referência:** arquivo `HIMURA_R25L_CIRCLECI_FONTES_20261208.zip` (Drive, ID `1JOHmxjy_jAgWUlXPdyo5NiAY9OCRKeQB`); versão com configuração CI acelerada `HIMURA_R25L_CIRCLECI_ACELERADO_20261208.zip`.
+## Ainda não concluído
 
-## Confirmado até agora
+1. Publicar toda a árvore do frontend, backend e scripts, após verificar privacidade/licenças; os arquivos individuais acima **não bastam para compilar**.
+2. Validar LLVM/OpenOrbis/Mesa PS4 e compilar os dois executáveis PS4 a partir dos fontes R25L.
+3. Conectar 11 relatórios ao menu real; validar funcionalidades e compatibilidade do paraLLEl-GS.
+4. Validar SFO/Title ID independente `HIMU92511` e produzir **um único PKG completo**.
+5. Executar o CI na conta CircleCI conectada e testar fisicamente em Fat, Slim e Pro.
 
-- ZIP de fontes com frontend HIMURA e backend PCSX2 identificado; integridade do arquivo verificada localmente.
-- Testes locais de segundo controle e governador de desempenho passaram em Linux (não são validações no PS4).
-- Configuração de CircleCI independente para auditoria e *tentativa* de build do backend preparada **dentro do ZIP**, mas não publicada nesta branch.
-- Não houve medição nova de FPS, teste de instalação paralela nem build do PKG nativo completo.
+**Situação real:** CircleCI **não iniciou**, PKG **não gerado**, FPS **não medido**. Preservar os jogos de referência Resident Evil 4, Downhill e SWAT; jogos de corrida Need for Speed continuam prioritários.
 
-## Bloqueadores para o PKG
-
-1. Publicar nesta branch **a árvore R25L completa** (`HIMURA_R25/`, `BACKEND_PCSX2/`, `ci/`, `.circleci/`) preservando fontes necessários, licenças e recursos legítimos.
-2. Revisar e validar o SDK OpenOrbis, LLVM 21 e Mesa/RADV específicos do PS4, sem supor compatibilidade de bibliotecas desktop.
-3. Validar a compilação do backend PCSX2 **e do frontend**, incluindo os recursos de menu.
-4. Empacotar os componentes com o Title ID exclusivo, inspecionar SFO e PKG; garantir coexistência com a versão 01.25.
-5. Conectar a nova conta CircleCI, executar o pipeline e conferir artefatos e logs, depois testar no PS4 Fat, Slim e Pro.
-
-**Não rotular executáveis isolados (`eboot.bin`, `.oelf`) como PKG final.** Não iniciar pipeline que só possa gerar um executável de backend como se fosse o pacote do usuário.
-
-## Critérios de regressão
-
-Resident Evil 4, Downhill e SWAT: Global Strike Team não podem piorar sem documentação; priorizar estabilidade e velocidade correta de emulação em Fat e Slim. Confirmar dois usuários/controles, áudio, BIOS, saves, resolução 2x apenas quando sustentada e retorno seguro ao modo padrão.
-
-**Situação:** checkpoint encontrado e branch criada; o ZIP ainda não foi importado, CircleCI não foi acionado e nenhum PKG atualizado foi gerado.
+Não rotular testes Linux ou fontes parciais como PKG compilado.
