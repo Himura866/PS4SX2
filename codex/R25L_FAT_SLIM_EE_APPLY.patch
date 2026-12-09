@@ -1,0 +1,12 @@
+--- a/HIMURA_R25/backends/ps4sx2/HimuraProfiles.inc
++++ b/HIMURA_R25/backends/ps4sx2/HimuraProfiles.inc
+@@ -161,7 +161,8 @@
+     const unsigned scale=unsigned(ticket&255u),epoch=unsigned(ticket>>8);
+     if(epoch!=HimuraHUD::measurement_epoch.load(std::memory_order_acquire)||
+        !s_himura_adaptive||s_himura_turbo||VMManager::GetState()!=VMState::Running||
+-       scale<HimuraPresentation::minimum_resolution||scale>HimuraPresentation::maximum_resolution||scale>s_max_game_upscale)return;
++       scale<HimuraPresentation::adaptive_minimum_resolution(s_himura_profile)||
++       scale>HimuraPresentation::maximum_resolution||scale>s_max_game_upscale)return;
+     EmuConfig.GS.UpscaleMultiplier=float(scale);
+     MTGS::ApplySettings();
+     HimuraHUD::measurement_epoch.fetch_add(1,std::memory_order_release);
